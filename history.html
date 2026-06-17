@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการตรวจคนไข้</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #6c757d;
+            --danger-color: #dc3545;
+            --warning-color: #fd7e14;
+            --bg-color: #f4f7f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            min-height: 500px;
+        }
+
+        .navbar {
+            background-color: #b9d2db;
+            padding: 18px 40px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-section h2 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn-group { display: flex; gap: 10px; }
+
+        .btn {
+            padding: 8px 18px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-warning { background-color: var(--warning-color); color: white; }
+
+        .search-box { position: relative; flex-grow: 1; max-width: 400px; }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
+
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        thead { background-color: var(--primary-color); color: var(--white); }
+        th, td { padding: 15px; text-align: center; border-bottom: 1px solid #eee; }
+        
+        /* สไตล์รูปในตาราง */
+        .patient-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ddd;
+        }
+
+        .btn-delete { color: var(--danger-color); background: none; border: none; cursor: pointer; font-size: 18px; }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            background: #e7f1ff;
+            color: var(--primary-color);
+            display: inline-block;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .empty-msg { text-align: center; padding: 50px; color: #888; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-section">
+        <h2><i class="fas fa-clipboard-list"></i> ประวัติการตรวจคนไข้</h2>
+    </div>
+
+    <div class="action-bar">
+        <div class="btn-group">
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i> กลับหน้าหลัก
+            </a>
+            <button class="btn btn-warning" onclick="clearAllData()">
+                <i class="fas fa-trash-alt"></i> ล้างข้อมูลทั้งหมด
+            </button>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="ค้นหาชื่อคนไข้...">
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ลำดับ</th>
+                    <th>รูป</th>
+                    <th>ชื่อ</th>
+                    <th>อายุ</th>
+                    <th>ผลตรวจ</th>
+                    <th>วันที่บันทึก</th>
+                    <th>ลบ</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody">
+                </tbody>
+        </table>
+        <div id="noData" class="empty-msg" style="display:none;">ไม่พบข้อมูลประวัติการตรวจ</div>
+    </div>
+</div>
+
+<header class="navbar">
+    <nav class="menu">
+        <a href="index.html">หน้าหลัก</a>
+        <a href="history.html">ประวัติการตรวจ</a>
+        <a href="knowledge.html">ความรู้ทันตกรรม</a>
+        <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+</header>
+
+<script>
+    // 1. ฟังก์ชันโหลดข้อมูลมาแสดงผล
+    function loadHistory() {
+        const historyBody = document.getElementById('historyBody');
+        const noData = document.getElementById('noData');
+        
+        // ดึงข้อมูลจาก localStorage (Key: dentalHistory ที่เราบันทึกไว้หน้า Result)
+        const data = JSON.parse(localStorage.getItem('dentalHistory')) || [];
+
+        if (data.length === 0) {
+            historyBody.innerHTML = "";
+            noData.style.display = "block";
+            return;
+        }
+
+        noData.style.display = "none";
+        historyBody.innerHTML = data.map((item, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>
+                    <img src="${item.image || 'https://via.placeholder.com/45'}" class="patient-img" onerror="this.src='https://via.placeholder.com/45'">
+                </td>
+                <td class="patient-name"><strong>${item.name}</strong></td>
+                <td>${item.age}</td>
+                <td><span class="status-badge" title="${item.result}">${item.result}</span></td>
+                <td>${item.date} <br> <small>${item.time || ''}</small></td>
+                <td>
+                    <button class="btn-delete" onclick="deleteRecord(${item.id})">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    // 2. ฟังก์ชันลบข้อมูลรายบุคคล
+    function deleteRecord(id) {
+        if(confirm("ยืนยันการลบประวัตินี้?")) {
+            let data = JSON.parse(localStorage.getItem('dentalHistory')) || [];
+            data = data.filter(item => item.id !== id);
+            localStorage.setItem('dentalHistory', JSON.stringify(data));
+            loadHistory();
+        }
+    }
+
+    // 3. ฟังก์ชันล้างข้อมูลทั้งหมด
+    function clearAllData() {
+        if(confirm("⚠️ คุณต้องการลบประวัติการตรวจทั้งหมดใช่หรือไม่? ไม่สามารถกู้คืนได้")) {
+            localStorage.removeItem('dentalHistory');
+            loadHistory();
+        }
+    }
+
+    // 4. ฟังก์ชันค้นหาในตาราง
+    function searchTable() {
+        const input = document.getElementById("searchInput").value.toUpperCase();
+        const rows = document.getElementById("historyBody").getElementsByTagName("tr");
+
+        for (let i = 0; i < rows.length; i++) {
+            const nameCell = rows[i].getElementsByClassName("patient-name")[0];
+            if (nameCell) {
+                const textValue = nameCell.textContent || nameCell.innerText;
+                rows[i].style.display = textValue.toUpperCase().indexOf(input) > -1 ? "" : "none";
+            }
+        }
+    }
+
+    // เรียกใช้งานเมื่อโหลดหน้าเสร็จ
+    window.onload = loadHistory;
+</script>
+
+</body>
+</html>

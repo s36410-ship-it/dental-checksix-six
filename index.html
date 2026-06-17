@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development of a preliminary oral cavity screening system</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== พื้นฐาน ===== */
+        body {
+            margin: 0;
+            font-family: 'Prompt', sans-serif;
+            background-color: #c3d9e0;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .menu a:hover {
+            color: #1c6ea4;
+        }
+
+        .login-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .login-btn {
+            padding: 8px 18px;
+            background-color: #69c5b8;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #4fb0a3;
+        }
+
+        /* ปุ่มสีแดงสำหรับ Logout */
+        .logout-style {
+            background-color: #ff6b6b !important;
+            color: white;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 60px;
+        }
+
+        .hero-image img {
+            width: 520px;
+            border-radius: 120px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .hero-text {
+            margin-left: 70px;
+            max-width: 420px;
+        }
+
+        .hero-text h1 {
+            font-size: 30px;
+            font-weight: 600;
+            color: #1f2d3d;
+        }
+
+        .start-btn {
+            margin-top: 35px;
+            padding: 14px 30px;
+            background-color: #2f80ed;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background-color: #1c5ec9;
+        }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text { margin-left: 0; margin-top: 30px; }
+            .hero-image img { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <nav class="menu">
+        <a onclick="goHome()">หน้าหลัก</a>
+        <a onclick="goHistory()">ประวัติการตรวจ</a>
+        <a onclick="goKnowledge()">ความรู้ทันตกรรม</a>
+        <a onclick="goContact()">ติดต่อเรา</a>
+    </nav>
+
+    <div class="login-section">
+        <div class="user-icon" id="userIcon">👤</div>
+        <button id="authBtn" class="login-btn" onclick="handleAuth()">
+            เข้าสู่ระบบ
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-image">
+        <img src="S__14352388_0.jpg" alt="Dental AI Hero Image">
+    </div>
+
+    <div class="hero-text">
+        <h1>
+            ระบบคัดกรองฟันผุในช่องปากเบื้องต้นโดยใช้ AI บนแพลตฟอร์ม Teachable Machine
+        </h1>
+        <button class="start-btn" onclick="startScan()">
+            เริ่มการตรวจฟัน
+        </button>
+    </div>
+</section>
+
+<script>
+    /* 1. ตรวจสอบสถานะเมื่อเปิดหน้าเว็บ */
+    window.onload = function() {
+        updateNavbar();
+    };
+
+    function updateNavbar() {
+        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+        const authBtn = document.getElementById("authBtn");
+        const userIcon = document.getElementById("userIcon");
+
+        if (isLoggedIn) {
+            authBtn.innerText = "ออกจากระบบ";
+            authBtn.classList.add("logout-style");
+            userIcon.innerText = "✅"; // เปลี่ยนไอคอนเมื่อล็อกอินแล้ว
+        } else {
+            authBtn.innerText = "เข้าสู่ระบบ";
+            authBtn.classList.remove("logout-style");
+            userIcon.innerText = "👤";
+        }
+    }
+
+    /* 2. ฟังก์ชันจัดการการ เข้าสู่ระบบ/ออกจากระบบ */
+    function handleAuth() {
+        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+
+        if (isLoggedIn) {
+            // ถ้าล็อกอินอยู่แล้ว กดจะกลายเป็นการ Logout
+            if (confirm("คุณต้องการออกจากระบบใช่หรือไม่?")) {
+                localStorage.removeItem("isLoggedIn");
+                updateNavbar();
+                alert("ออกจากระบบเรียบร้อยแล้ว");
+            }
+        } else {
+            // ถ้ายังไม่ล็อกอิน ให้ไปหน้า Login
+            window.location.href = "login.html";
+            
+            // หมายเหตุ: ในหน้า login.html เมื่อผู้ใช้กรอกรหัสผ่านถูก 
+            // คุณต้องสั่ง localStorage.setItem("isLoggedIn", "true"); ก่อนย้ายกลับมาหน้านี้
+        }
+    }
+
+    /* 3. ฟังก์ชันเริ่มตรวจฟัน (Logic ที่คุณต้องการ) */
+    function startScan() {
+        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+
+        if (isLoggedIn) {
+            // ผ่านเงื่อนไข ไปหน้าสแกนได้เลย
+            window.location.href = "scan.html";
+        } else {
+            // ไม่ผ่านเงื่อนไข แจ้งเตือนก่อน
+            let goToLogin = confirm("กรุณาเข้าสู่ระบบก่อนเริ่มการตรวจฟัน\nคุณต้องการไปหน้าเข้าสู่ระบบตอนนี้เลยหรือไม่?");
+            if (goToLogin) {
+                window.location.href = "login.html";
+            }
+        }
+    }
+
+    /* 4. ฟังก์ชันนำทางอื่นๆ */
+    function goHome() { window.location.href = "index.html"; }
+    function goHistory() { window.location.href = "history.html"; }
+    function goKnowledge() { window.location.href = "knowledge.html"; }
+    function goContact() { window.location.href = "contact.html"; }
+</script>
+
+</body>
+</html>

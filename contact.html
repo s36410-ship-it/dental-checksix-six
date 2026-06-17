@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ติดต่อเรา | Dental AI</title>
+
+<style>
+
+/* ===== พื้นฐาน ===== */
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-color: #d7e6ec;
+}
+
+/* ===== Navbar ===== */
+
+.navbar {
+
+    display: flex;
+    justify-content: center;
+
+    padding: 20px;
+
+    background-color: #c3d9e0;
+
+}
+
+.menu {
+
+    display: flex;
+    gap: 60px;
+
+}
+
+.menu a {
+
+    text-decoration: none;
+    color: #2c2c2c;
+
+    font-size: 18px;
+    font-weight: 500;
+
+}
+
+.menu a:hover {
+
+    color: #1c6ea4;
+
+}
+
+/* ===== หัวข้อ ===== */
+
+.header {
+
+    text-align: center;
+    margin-top: 20px;
+
+}
+
+.header h1 {
+
+    color: #0b6d82;
+    font-size: 32px;
+
+}
+
+/* ===== Layout ===== */
+
+.contact-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    padding: 30px;
+
+    flex-wrap: wrap;
+
+}
+
+/* ===== Card ===== */
+
+.card {
+
+    background-color: #f5f5f5;
+
+    border-radius: 25px;
+
+    padding: 25px;
+
+    width: 420px;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+
+}
+
+/* ===== หัวข้อใน Card ===== */
+
+.card h2 {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    color: #333;
+
+}
+
+/* ===== ข้อมูลติดต่อ ===== */
+
+.contact-info p {
+
+    margin: 10px 0;
+
+    font-size: 15px;
+
+}
+
+/* ===== Form ===== */
+
+.form-group {
+
+    margin-bottom: 15px;
+
+}
+
+.form-group label {
+
+    font-size: 14px;
+
+}
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 10px;
+
+    margin-top: 5px;
+
+    border-radius: 8px;
+
+    border: 1px solid #ccc;
+
+}
+
+textarea {
+
+    height: 100px;
+
+    resize: none;
+
+}
+
+/* ===== ปุ่ม ===== */
+
+.submit-btn {
+
+    width: 100%;
+
+    background-color: #2d86ff;
+
+    border: none;
+
+    color: white;
+
+    padding: 12px;
+
+    font-size: 16px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.submit-btn:hover {
+
+    background-color: #1f5fd6;
+
+}
+
+/* ===== Map ===== */
+
+.map {
+
+    margin-top: 30px;
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+.map iframe {
+
+    width: 90%;
+
+    height: 300px;
+
+    border-radius: 20px;
+
+    border: none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+
+<header class="navbar">
+
+<nav class="menu">
+
+<a href="index.html">หน้าหลัก</a>
+
+<a href="history.html">ประวัติการตรวจ</a>
+
+<a href="knowledge.html">ความรู้ทันตกรรม</a>
+
+<a href="contact.html">ติดต่อเรา</a>
+
+</nav>
+
+</header>
+
+<!-- ===== หัวข้อ ===== -->
+
+<div class="header">
+
+<h1>ติดต่อเรา</h1>
+
+</div>
+
+<!-- ===== เนื้อหา ===== -->
+
+<div class="contact-container">
+
+<!-- ข้อมูลติดต่อ -->
+
+<div class="card">
+
+<h2>ข้อมูลการติดต่อ</h2>
+
+<div class="contact-info">
+
+<p>📍 ที่อยู่: โครงการ Dental AI Care</p>
+
+<p>🏫 สถานศึกษา/หน่วยงานของคุณ</p>
+
+<p>📞 โทรศัพท์: 081-234-5678</p>
+
+<p>📧 อีเมล: dentalai@gmail.com</p>
+
+<p>🕒 เวลาทำการ: จันทร์ - ศุกร์ 08:30 - 16:30 น.</p>
+
+<p>
+ระบบ Dental AI เป็นระบบช่วยตรวจคัดกรองฟันผุเบื้องต้น  
+โดยใช้เทคโนโลยีปัญญาประดิษฐ์ (AI)
+</p>
+
+</div>
+
+</div>
+
+<!-- ฟอร์ม -->
+
+<div class="card">
+
+<h2>ส่งข้อความถึงเรา</h2>
+
+<div class="form-group">
+
+<label>ชื่อของคุณ</label>
+
+<input type="text" placeholder="กรอกชื่อ">
+
+</div>
+
+<div class="form-group">
+
+<label>อีเมล</label>
+
+<input type="email" placeholder="example@gmail.com">
+
+</div>
+
+<div class="form-group">
+
+<label>ข้อความ</label>
+
+<textarea placeholder="พิมพ์ข้อความของคุณ"></textarea>
+
+</div>
+
+<button class="submit-btn">
+
+📩 ส่งข้อความ
+
+</button>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+</body>
+
+</html>
+

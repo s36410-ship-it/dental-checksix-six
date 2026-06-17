@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dental AI Analysis - Pro Edition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:'Prompt',sans-serif;
+background:#f0f4f8;
+}
+
+.navbar{
+display:flex;
+justify-content:center;
+padding:20px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.menu{
+display:flex;
+gap:30px;
+}
+
+.menu a{
+text-decoration:none;
+color:#555;
+font-size:15px;
+}
+
+.menu a:hover{
+color:#1c6ea4;
+}
+
+.main-container{
+display:flex;
+justify-content:center;
+gap:25px;
+padding:30px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:25px;
+width:420px;
+box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.card h2{
+text-align:center;
+color:#1c6ea4;
+}
+
+.preview-image{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:12px;
+border:2px dashed #cbd5e0;
+}
+
+.result-box{
+margin-top:15px;
+padding:18px;
+background:white;
+border-radius:12px;
+min-height:100px;
+border-left:8px solid #cbd5e0;
+}
+
+.form-group{
+margin-top:15px;
+}
+
+.form-group input{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:1px solid #d1d9e0;
+}
+
+.menu-buttons{
+display:flex;
+justify-content:center;
+gap:12px;
+padding-bottom:50px;
+}
+
+.menu-buttons button{
+border:none;
+color:white;
+padding:12px 20px;
+font-size:14px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.btn-save{background:#28a745;}
+.btn-download{background:#1c6ea4;}
+.btn-finish{background:#6c757d;}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+<nav class="menu">
+<a href="index.html">หน้าหลัก</a>
+<a href="history.html">ประวัติการตรวจ</a>
+<a href="#">ความรู้ทันตกรรม</a>
+</nav>
+</header>
+
+<div class="main-container">
+
+<div class="card">
+<h2>ภาพที่ใช้ตรวจ</h2>
+<img id="previewImage" class="preview-image">
+</div>
+
+<div class="card">
+
+<h2>ผลการวิเคราะห์ AI</h2>
+
+<div class="result-box" id="aiResult">
+กำลังเตรียมการวิเคราะห์...
+</div>
+
+<div class="form-group">
+<label>ชื่อ-นามสกุลคนไข้</label>
+<input type="text" id="pName">
+</div>
+
+<div class="form-group">
+<label>อายุ (ปี)</label>
+<input type="number" id="pAge">
+</div>
+
+</div>
+</div>
+
+<div class="menu-buttons">
+
+<button class="btn-save"
+onclick="saveToHistory()">
+บันทึกข้อมูล
+</button>
+
+<button class="btn-download"
+onclick="downloadResult()">
+ดาวน์โหลดผลตรวจ
+</button>
+
+<button class="btn-finish"
+onclick="location.href='index.html'">
+กลับหน้าแรก
+</button>
+
+</div>
+
+<script>
+
+const MODEL_URL =
+"https://teachablemachine.withgoogle.com/models/W7ZtwdZuOm/";
+
+let model;
+let finalResult = "";
+
+window.onload = async function(){
+
+const savedImage =
+localStorage.getItem('dentalScanImage');
+
+const previewImg =
+document.getElementById('previewImage');
+
+const resultBox =
+document.getElementById('aiResult');
+
+if(savedImage){
+
+previewImg.src = savedImage;
+
+resultBox.innerHTML =
+" AI กำลังวิเคราะห์...";
+
+model = await tmImage.load(
+MODEL_URL+"model.json",
+MODEL_URL+"metadata.json"
+);
+
+if(previewImg.complete){
+
+predict(previewImg);
+
+}else{
+
+previewImg.onload =
+()=>predict(previewImg);
+
+}
+
+}else{
+
+resultBox.innerHTML =
+"ไม่พบภาพ กรุณาถ่ายภาพใหม่";
+
+}
+
+};
+
+async function predict(image){
+
+const prediction =
+await model.predict(image);
+
+prediction.sort(
+(a,b)=>b.probability-a.probability
+);
+
+const top =
+prediction[0];
+
+const confidence =
+(top.probability*100).toFixed(1);
+
+const className =
+top.className;
+
+finalResult = className;
+
+console.log("CLASS:",className);
+
+let name =
+(className||"").toLowerCase();
+
+let advice="";
+let color="#1c6ea4";
+let invalid=false;
+
+if(
+top.probability<0.65 ||
+name.includes("background")||
+name.includes("other")||
+name.includes("invalid")
+){
+
+color="#6c757d";
+
+advice=`
+<b>ไม่สามารถระบุได้ชัดเจน</b>
+<br>
+กรุณาถ่ายภาพใหม่ให้เห็นซี่ฟันชัดเจน
+`;
+
+invalid=true;
+
+}
+
+else if(
+name.includes("เริ่มต้น")||
+name.includes("initial")
+){
+
+color="#ffc107";
+
+advice=`
+<b>ฟันผุระยะเริ่มต้น</b>
+ <h3>คำแนะนำ</h3>
+<ul>
+
+<li>แปรงฟันอย่างน้อยวันละ 2 ครั้ง และใช้ไหมขัดฟันเป็นประจำทุกวัน</li>
+<li>ลือกใช้ยาสีฟันที่มีส่วนผสมของฟลูออไรด์ เพื่อเสริมสร้างความแข็งแรงให้เคลือบฟัน</li>
+<li> พบทันตแพทย์เพื่อรับการเคลือบฟลูออไรด์ ยังไม่จำเป็นต้องอุด</li>
+<li> ลดการบริโภคอาหารและเครื่องดื่มที่มีน้ำตาลสูง</li>
+<li> พบทันตแพทย์เพื่อรับการเคลือบฟลูออไรด์ยังไม่จำเป็นต้องอุด</li>
+
+
+</ul>
+
+`;
+
+}
+
+else if(
+name.includes("เคลือบ")||
+name.includes("enamel")
+){
+
+color="#fd7e14";
+
+advice=`
+<b>ฟันผุระยะเคลือบผิวฟัน</b>
+<ul>
+<li>ควรพบทันตแพทย์เพื่ออุดฟัน</li>
+</ul>
+`;
+
+}
+
+else if(
+name.includes("เนื้อฟัน")||
+name.includes("dentin")
+){
+
+color="#dc3545";
+
+advice=`
+<b>ฟันผุเป็นรูถึงเนื้อฟัน</b>
+<ul>
+<li>อุดฟันหรือรักษารากฟัน</li>
+</ul>
+`;
+
+}
+
+else if(
+name.includes("โพรงประสาท")||
+name.includes("pulp")||
+name.includes("ติดเชื้อ")||
+name.includes("เนื้อเยื่อ")
+){
+
+color="#8d0000";
+
+advice=`
+<b>ฟันผุระยะติดเชื้อสู่เนื้อเยื่อหรือส่วนของอวัยวะข้างเคียง</b>
+<h3>คำแนะนำ</h3>
+
+
+<ul>
+
+<li> การรักษารากฟัน (Root Canal Treatment) ในกรณีที่เก็บฟันไว้ได้ หากสภาพฟันโดยรวมยังแข็งแรงพอที่จะเก็บไว้ได้ ทันตแพทย์จะทำการกำจัดเนื้อเยื่อโพรงประสาทฟันที่ติดเชื้อและอักเสบออกทั้งหมด ทำความสะอาดภายในคลองรากฟันอย่างละเอียดเพื่อฆ่าเชื้อโรค จากนั้นจึงอุดคลองรากฟันให้ปิดสนิทเพื่อป้องกันไม่ให้เชื้อกลับมาอีกครั้ง</li>
+<li>การถอนฟัน (Tooth Extraction) ในกรณีที่ไม่สามารถเก็บฟันไว้ได้ ทันตแพทย์จะพิจารณาถอนฟันในกรณีที่ฟันผุได้ทำลายโครงสร้างฟันไปมากจนไม่สามารถบูรณะให้กลับมาแข็งแรงและใช้งานได้ตามปกติ หรือมีการติดเชื้อรุนแรงที่กระดูกรอบรากฟันไปมาก การถอนฟันจะช่วยกำจัดแหล่งติดเชื้อและบรรเทาอาการปวดได้อย่างถาวรการบูรณะฟันหลังการรักษา (Restoration After Treatment)
+ไม่ว่าจะรักษาด้วยวิธีใด การบูรณะฟันให้กลับมาใช้งานได้ตามปกติคือขั้นตอนสุดท้ายที่สำคัญ</li>
+<li>การทำครอบฟัน (Dental Crown)
+โดยทั่วไปฟันที่ผ่านการรักษารากฟันจะเปราะบางและแตกหักง่าย ทันตแพทย์จึงมักแนะนำให้ทำครอบฟันเพื่อเพิ่มความแข็งแรงและคืนรูปร่างสวยงามให้ฟัน</li>
+<li>การใส่ฟันทดแทน (Tooth Replacement)
+ในกรณีที่ต้องถอนฟันออกไป จำเป็นต้องใส่ฟันทดแทนเพื่อป้องกันฟันล้มและเพื่อการบดเคี้ยว ซึ่งมีหลายทางเลือก เช่น การทำสะพานฟัน ฟันปลอมชนิดถอดได้ หรือรากฟันเทียม ซึ่งเป็นวิธีที่ทันสมัยและให้ความรู้สึกใกล้เคียงฟันธรรมชาติมากที่สุด</li>
+
+</ul>
+`;
+
+}
+
+else if(
+name.includes("ปกติ")||
+name.includes("healthy")||
+name.includes("normal")
+){
+
+color="#28a745";
+
+advice=`
+<b>สุขภาพฟันปกติ</b>
+<h3>คำแนะนำ</h3>
+<ul>
+
+<li>แปรงฟันอย่างน้อยวันละ 2 ครั้ง และใช้ไหมขัดฟันเป็นประจำทุกวัน</li>
+<li>เลือกใช้ยาสีฟันที่มีส่วนผสมของฟลูออไรด์ เพื่อเสริมสร้างความแข็งแรงให้เคลือบฟัน</li>
+<li>ลดการบริโภคอาหารและเครื่องดื่มที่มีน้ำตาลสูง</li>
+<li>ตรวจสุขภาพฟันและขูดหินปูนกับทันตแพทย์ทุก 6 เดือน</li>
+
+</ul>
+`;
+
+}
+
+else{
+
+color="#6c757d";
+
+advice=`
+<b>ไม่สามารถวิเคราะห์ได้</b>
+`;
+
+}
+
+const box =
+document.getElementById("aiResult");
+
+box.innerHTML=`
+
+<div style="
+color:${color};
+font-weight:bold;
+font-size:18px;
+">
+
+${invalid?"ตรวจไม่พบฟัน":
+className+" "+confidence+"%"}
+
+</div>
+
+<hr>
+
+${advice}
+
+`;
+
+box.style.borderLeft=
+"8px solid "+color;
+
+}
+
+function saveToHistory(){
+
+const name =
+document.getElementById('pName').value.trim();
+
+const age =
+document.getElementById('pAge').value;
+
+if(!name || !age){
+
+alert("กรุณากรอกข้อมูลให้ครบ");
+
+return;
+
+}
+
+let history =
+JSON.parse(
+localStorage.getItem('dentalHistory')
+) || [];
+
+const patientData = {
+
+id: Date.now(),
+
+name: name,
+
+age: age,
+
+result: finalResult,
+
+image: localStorage.getItem('dentalScanImage'),
+
+date: new Date().toLocaleDateString('th-TH'),
+
+time: new Date().toLocaleTimeString('th-TH')
+
+};
+
+history.unshift(patientData);
+
+localStorage.setItem(
+'dentalHistory',
+JSON.stringify(history)
+);
+
+alert("บันทึกข้อมูลเรียบร้อย");
+
+}
+function downloadResult(){
+
+const img =
+localStorage.getItem(
+'dentalScanImage'
+);
+
+if(!img){
+
+alert("ไม่พบภาพ");
+
+return;
+
+}
+
+const link=
+document.createElement('a');
+
+link.href=img;
+
+link.download=
+"Dental_Result.png";
+
+link.click();
+
+}
+
+</script>
+
+</body>
+</html>

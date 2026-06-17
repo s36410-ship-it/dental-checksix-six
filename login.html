@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development of a preliminary oral cavity screening system -  Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f9;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            display: flex;
+            width: 100%;
+            max-width: 950px;
+            height: 550px;
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ส่วนของรูปภาพฝั่งซ้าย */
+        .image-section {
+            flex: 1.3;
+            position: relative;
+            background-color: #2c3e50;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ส่วนของฟอร์มฝั่งขวา */
+        .form-section {
+            flex: 1;
+            background-color: #e3f2fd; /* สีฟ้าอ่อนสะอาดยืดหยุ่นตามแบบ */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* ไอคอนโปรไฟล์ */
+        .profile-icon {
+            width: 85px;
+            height: 85px;
+            background-color: #fff;
+            border-radius: 50%;
+            margin: 0 auto 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d1d9e6;
+        }
+
+        .profile-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: #adb5bd;
+        }
+
+        /* จัดการช่องกรอกข้อมูล */
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+        }
+
+        /* ลิงก์ลืมรหัสผ่าน */
+        .forgot-link {
+            text-align: right;
+            margin-top: -12px;
+            margin-bottom: 25px;
+        }
+
+        .forgot-link a {
+            font-size: 12px;
+            color: #444;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* ปุ่ม Sign In สีแดง */
+        .btn-signin {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-signin:hover {
+            background-color: #d90000;
+        }
+
+        /* ปุ่ม Google */
+        .btn-google {
+            width: 100%;
+            padding: 10px;
+            background-color: #000;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 25px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-google:hover {
+            opacity: 0.85;
+        }
+
+        .btn-google img {
+            width: 18px;
+        }
+
+        /* ลิงก์สมัครสมาชิก */
+        .footer-text {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .footer-text a {
+            color: #0062cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ทำให้รองรับมือถือ */
+        @media (max-width: 768px) {
+            .image-section {
+                display: none;
+            }
+            .login-card {
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="image-section">
+            <img src="S__14352389.jpg" alt="Dental Care Illustration">
+        </div>
+
+        <div class="form-section">
+            <div class="form-container">
+                <div class="profile-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+
+                <form action="#">
+                    <div class="input-group">
+                        <label for="username">Log in</label>
+                        <input type="text" id="username" placeholder="Email or Phone number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="forgot-link">
+                        <a href="#">forgot password ?</a>
+                    </div>
+
+                    <button type="submit" class="btn-signin">sign in</button>
+
+                    <button type="button" class="btn-google">
+                        <img src="images.png" alt="Google Logo">
+                        sign in with google
+                    </button>
+
+                    <div class="footer-text">
+                        don't have an account ? <a href="sign up.html">sign up now</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.querySelector('form');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const btnGoogle = document.querySelector('.btn-google');
+
+        // 1. ฟังก์ชันจัดการการ Login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // ป้องกันการ reload หน้าจอ
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (username === "" || password === "") {
+                alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+                return;
+            }
+
+            // จำลองการตรวจสอบ (คุณสามารถเปลี่ยน logic ตรงนี้ได้)
+            console.log("กำลังเข้าสู่ระบบด้วย:", username);
+            
+            // เก็บสถานะการเข้าสู่ระบบลงในเครื่อง (localStorage)
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', username);
+
+            alert("เข้าสู่ระบบสำเร็จ!");
+
+            // ส่งผู้ใช้ไปยังหน้าหลัก (index.html)
+            window.location.href = "index.html";
+        });
+
+        // 2. ฟังก์ชันจำลองปุ่ม Google
+        btnGoogle.addEventListener('click', function() {
+            alert("กำลังเชื่อมต่อกับ Google Account...");
+            
+            // จำลองการดึงชื่อจาก Google
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', 'Google_User');
+            
+            window.location.href = "index.html";
+        });
+
+        // 3. (Optional) ตรวจสอบว่าถ้าเคยล็อกอินแล้ว ให้เด้งไปหน้าหลักทันที
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            // window.location.href = "index.html"; 
+            // เอาคอมเมนต์ข้างบนออกหากต้องการให้ Auto-Redirect
+        }
+    });
+</script>
+
+</body>
+</html>
